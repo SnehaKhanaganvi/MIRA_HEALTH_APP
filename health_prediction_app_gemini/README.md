@@ -17,6 +17,11 @@ A health prediction web application built with Python and Flask that collects pa
 - Print / Save PDF — One-click print from the patient view page
 - Persistent Storage — SQLite database stores all records locally
 
+
+<img width="947" height="473" alt="Screenshot 2026-06-28 183942" src="https://github.com/user-attachments/assets/553435c0-4e2c-44f0-89a2-d9c74048b051" />
+
+
+
 ---
 
 ## Tech Stack
