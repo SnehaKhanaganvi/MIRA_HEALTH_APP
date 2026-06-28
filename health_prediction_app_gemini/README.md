@@ -19,6 +19,12 @@ A health prediction web application built with Python and Flask that collects pa
 
 
 <img width="947" height="473" alt="Screenshot 2026-06-28 183942" src="https://github.com/user-attachments/assets/553435c0-4e2c-44f0-89a2-d9c74048b051" />
+<img width="548" height="473" alt="Screenshot 2026-06-28 184003" src="https://github.com/user-attachments/assets/5e4f1eff-b583-4cf6-aa0b-656a76a8824a" />
+<img width="956" height="391" alt="Screenshot 2026-06-28 184025" src="https://github.com/user-attachments/assets/7777ac05-e6f7-45ad-8cb2-0e66288eb00a" />
+<img width="308" height="422" alt="Screenshot 2026-06-28 184053" src="https://github.com/user-attachments/assets/0a8f1ec0-0a68-4e98-87da-c0d36f669bd8" />
+
+
+
 
 
 
