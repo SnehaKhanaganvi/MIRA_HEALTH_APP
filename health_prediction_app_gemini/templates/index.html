@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}MIRA – Patient Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+    <div>
+        <h4 class="mb-1 fw-bold">Patient Records</h4>
+        <div class="d-flex gap-2 flex-wrap align-items-center">
+            {% if search %}
+                <small class="text-muted">Results for "{{ search }}" &nbsp;–&nbsp; <a href="/dashboard" class="text-decoration-none">Clear</a></small>
+            {% else %}
+                <span class="badge bg-success">{{ normal }} Normal</span>
+                <span class="badge bg-warning text-dark">{{ monitor }} Monitor</span>
+                <span class="badge bg-danger">{{ at_risk }} At Risk</span>
+                <small class="text-muted ms-1">{{ patients|length }} total records</small>
+            {% endif %}
+        </div>
+    </div>
+    <form method="GET" action="/dashboard" class="d-flex gap-2 align-items-center">
+        <div class="search-wrap">
+            <input type="text" name="search" class="form-control form-control-sm"
+                   placeholder="Search by name or email..." value="{{ search }}" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Search</button>
+        {% if search %}<a href="/dashboard" class="btn btn-outline-secondary btn-sm">Clear</a>{% endif %}
+    </form>
+</div>
+
+{% if patients %}
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Date of Birth</th>
+                    <th>Email</th>
+                    <th>Glucose (mg/dL)</th>
+                    <th>Haemoglobin (g/dL)</th>
+                    <th>Cholesterol (mg/dL)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in patients %}
+                <tr>
+                    <td class="text-muted">{{ p.id }}</td>
+                    <td class="fw-semibold">{{ p.full_name }}</td>
+                    <td>{{ p.age }}</td>
+                    <td>{{ p.gender }}</td>
+                    <td>{{ p.dob }}</td>
+                    <td><span class="text-muted small">{{ p.email }}</span></td>
+                    <td>{{ p.glucose }}</td>
+                    <td>{{ p.haemoglobin }}</td>
+                    <td>{{ p.cholesterol }}</td>
+                    <td>
+                        <span class="badge
+                            {% if p.status_color == 'success' %}bg-success
+                            {% elif p.status_color == 'warning' %}bg-warning text-dark
+                            {% else %}bg-danger{% endif %}">
+                            {{ p.status_label }}
+                        </span>
+                    </td>
+                    <td style="white-space:nowrap;">
+                        <a href="/view/{{ p.id }}" class="btn btn-outline-info btn-sm">View</a>
+                        <a href="/edit/{{ p.id }}" class="btn btn-outline-warning btn-sm">Edit</a>
+                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                onclick="showDeleteConfirm({{ p.id }}, '{{ p.full_name }}')">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+                <!-- Inline styled delete confirmation row -->
+                <tr id="del-row-{{ p.id }}" style="display:none;">
+                    <td colspan="11" style="padding:0;">
+                        <div class="delete-confirm-box">
+                            <span class="fw-semibold" style="color:#991b1b;">
+                                Delete record for {{ p.full_name }}?
+                            </span>
+                            <span class="text-muted small ms-2">This action cannot be undone.</span>
+                            <div class="mt-2 d-flex gap-2">
+                                <form action="/delete/{{ p.id }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger btn-sm">Yes, delete permanently</button>
+                                </form>
+                                <button type="button" class="btn btn-outline-secondary btn-sm"
+                                        onclick="hideDeleteConfirm({{ p.id }})">
+                                    Cancel
+                                </button>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="mt-3 d-flex gap-3 flex-wrap align-items-center">
+    <small class="text-muted fw-semibold">Status legend:</small>
+    <span class="badge bg-success">Normal</span><small class="text-muted">All values in healthy range</small>
+    <span class="badge bg-warning text-dark">Monitor</span><small class="text-muted">1 value outside range</small>
+    <span class="badge bg-danger">At Risk</span><small class="text-muted">2 or more values outside range</small>
+</div>
+
+{% else %}
+<div class="card empty-state">
+    <h5>{% if search %}No patients found for "{{ search }}"{% else %}No patient records yet{% endif %}</h5>
+    <p class="text-muted mt-2">{% if search %}Try a different name or email.{% else %}Add the first patient to get started.{% endif %}</p>
+    {% if search %}
+        <a href="/dashboard" class="btn btn-outline-secondary btn-sm mt-2">Clear search</a>
+    {% else %}
+        <a href="/add" class="btn btn-primary mt-2">Add First Patient</a>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function showDeleteConfirm(id, name) {
+    document.querySelectorAll('[id^="del-row-"]').forEach(function(r){ r.style.display='none'; });
+    document.getElementById('del-row-' + id).style.display = 'table-row';
+}
+function hideDeleteConfirm(id) {
+    document.getElementById('del-row-' + id).style.display = 'none';
+}
+</script>
+{% endblock %}

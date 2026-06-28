@@ -1,0 +1,313 @@
+/* ── MIRA Health App – Custom Styles ── */
+
+/* Navbar */
+#main-nav {
+    background: linear-gradient(135deg, #1a6fc4 0%, #0d4f9b 100%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* ── Loading Spinner Overlay ── */
+#loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+#loading-overlay.active {
+    display: flex;
+}
+.spinner-box {
+    background: #fff;
+    border-radius: 16px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+    max-width: 360px;
+}
+
+/* ── Cards ── */
+.card {
+    border: none;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    border-radius: 12px;
+}
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* ── Table ── */
+.table th {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.table td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+.table-hover tbody tr:hover {
+    background-color: #f0f6ff;
+}
+
+/* ── Form ── */
+.form-label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+.form-text {
+    font-size: 0.78rem;
+}
+.form-control:focus {
+    border-color: #1a6fc4;
+    box-shadow: 0 0 0 0.2rem rgba(26, 111, 196, 0.2);
+}
+
+/* ── Blood value input group ── */
+.input-group-text {
+    font-size: 0.8rem;
+    min-width: 60px;
+    justify-content: center;
+    background-color: #e9f0fb;
+    color: #1a6fc4;
+    font-weight: 500;
+    border-color: #c5d8f5;
+}
+.range-hint {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+.range-normal  { background: #d1fae5; color: #065f46; }
+.range-caution { background: #fef3c7; color: #92400e; }
+.range-alert   { background: #fee2e2; color: #991b1b; }
+
+/* ── Status badges ── */
+.badge-status {
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+/* ── AI Remarks box ── */
+.remarks-box {
+    background: #f0f6ff;
+    border-left: 4px solid #1a6fc4;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #2c3e50;
+}
+
+/* ── Detail card rows ── */
+.detail-row {
+    display: flex;
+    align-items: baseline;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 1rem;
+}
+.detail-row:last-child { border-bottom: none; }
+.detail-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6c757d;
+    min-width: 130px;
+}
+.detail-value {
+    font-size: 0.95rem;
+    color: #1a1a2e;
+}
+
+/* ── Search bar ── */
+.search-wrap {
+    position: relative;
+    max-width: 320px;
+}
+.search-wrap input {
+    padding-left: 2.4rem;
+    border-radius: 20px;
+    font-size: 0.88rem;
+}
+.search-wrap .search-icon {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 0.95rem;
+}
+.search-wrap .btn-clear {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: #aaa;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+.search-wrap .btn-clear:hover { color: #555; }
+
+/* ── Buttons ── */
+.btn-primary { background-color: #1a6fc4; border-color: #1a6fc4; }
+.btn-primary:hover { background-color: #1560ad; border-color: #1560ad; }
+.btn-sm { font-size: 0.78rem; }
+
+/* ── Empty state ── */
+.empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: #aaa;
+}
+.empty-state .icon { font-size: 3.5rem; margin-bottom: 1rem; }
+
+/* Delete confirmation row */
+.delete-confirm-box {
+    background: #fff5f5;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 4px 8px 8px;
+}
+
+/* Print styles */
+@media print {
+    .navbar, .btn, footer, .d-flex.gap-2.flex-wrap { display: none !important; }
+    .card { border: 1px solid #dee2e6 !important; box-shadow: none !important; }
+    body { background: #fff !important; }
+}
+
+/* ── Blood result blocks ── */
+.blood-result-block {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+.blood-result-block:last-child { border-bottom: none; }
+
+/* ── Inline alert boxes under blood values ── */
+.alert-inline {
+    font-size: 0.82rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border-left: 3px solid;
+    line-height: 1.5;
+}
+.alert-inline-danger {
+    background: #fff5f5;
+    border-left-color: #dc2626;
+    color: #991b1b;
+}
+.alert-inline-warning {
+    background: #fffbeb;
+    border-left-color: #d97706;
+    color: #92400e;
+}
+
+/* ── AI sentence rows ── */
+.ai-sentence-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+}
+.ai-sentence-row:last-of-type { margin-bottom: 0; }
+
+.ai-sentence-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+.ai-num-ok     { background: #d1fae5; color: #065f46; }
+.ai-num-warn   { background: #fef3c7; color: #92400e; }
+.ai-num-danger { background: #fee2e2; color: #991b1b; }
+.ai-num-food   { background: #e0f2fe; color: #0369a1; }
+.ai-num-action { background: #ede9fe; color: #6d28d9; }
+
+.ai-sentence-label {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+.ai-sentence-text {
+    font-size: 0.92rem;
+    color: #1a1a2e;
+    line-height: 1.65;
+}
+
+/* ── AI sentence animation ── */
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.ai-anim {
+    opacity: 0;
+    animation: fadeSlideIn 0.4s ease forwards;
+}
+
+/* ── Remarks box variants ── */
+.remarks-box-info {
+    background: #f0f6ff;
+    border-left: 4px solid #1a6fc4;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #1a3a6b;
+}
+.remarks-box-warning {
+    background: #fffbeb;
+    border-left: 4px solid #d97706;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #92400e;
+}
+.remarks-box-danger {
+    background: #fff5f5;
+    border-left: 4px solid #dc2626;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #991b1b;
+}
+
+/* ── Print styles ── */
+@media print {
+    .navbar, .btn, footer, .d-flex.gap-2.flex-wrap.align-items-center { display: none !important; }
+    .card { border: 1px solid #dee2e6 !important; box-shadow: none !important; }
+    .blood-bar { transition: none !important; }
+    body { background: #fff !important; }
+}

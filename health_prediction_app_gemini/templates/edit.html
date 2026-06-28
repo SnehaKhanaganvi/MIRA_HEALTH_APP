@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}Edit Patient – MIRA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <div class="d-flex align-items-center mb-3 gap-2">
+            <a href="/dashboard" class="btn btn-outline-secondary btn-sm">Back</a>
+            <h4 class="mb-0 fw-bold">Edit Patient Record</h4>
+        </div>
+        <div class="card">
+            <div class="card-header bg-warning text-dark">Editing: {{ patient['full_name'] }}</div>
+            <div class="card-body p-4">
+                <form method="POST" action="/edit/{{ patient['id'] }}" class="ai-form" novalidate>
+
+                    <h6 class="text-muted text-uppercase fw-semibold mb-3" style="font-size:.75rem;letter-spacing:.06em;">Personal Details</h6>
+
+                    <div class="mb-3">
+                        <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                        <input type="text" name="full_name" class="form-control" value="{{ form_data['full_name'] }}" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                            <input type="date" name="dob" id="dob" class="form-control" value="{{ form_data['dob'] }}" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" name="email" class="form-control" value="{{ form_data['email'] }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">
+                                Age
+                                <span class="badge bg-primary ms-1" style="font-size:.65rem;font-weight:500;">Auto</span>
+                            </label>
+                            <input type="number" name="age" id="age" class="form-control"
+                                   min="1" max="120" value="{{ form_data['age'] }}"
+                                   style="background:#f0f4ff;color:#1a3a6b;font-weight:500;" readonly>
+                            <div class="form-text">Calculated from date of birth.</div>
+                        </div>
+                        <div class="col-md-8 mb-3">
+                            <label class="form-label">Gender <span class="text-danger">*</span></label>
+                            <select name="gender" class="form-select" required>
+                                <option value="Male"   {% if form_data['gender']=='Male'   %}selected{% endif %}>Male</option>
+                                <option value="Female" {% if form_data['gender']=='Female' %}selected{% endif %}>Female</option>
+                                <option value="Other"  {% if form_data['gender']=='Other'  %}selected{% endif %}>Other / Prefer not to say</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr class="my-3">
+                    <h6 class="text-muted text-uppercase fw-semibold mb-1" style="font-size:.75rem;letter-spacing:.06em;">Blood Test Results</h6>
+
+                    <div class="mb-4">
+                        <label class="form-label">Glucose <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="number" step="0.1" min="0" name="glucose" class="form-control" value="{{ form_data['glucose'] }}" required>
+                            <span class="input-group-text">mg/dL</span>
+                        </div>
+                        <div class="mt-1">
+                            <span class="range-hint range-normal">Normal: 70 to 100</span>
+                            <span class="range-hint range-caution ms-1">Pre-diabetic: 100 to 125</span>
+                            <span class="range-hint range-alert ms-1">Above 126</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Haemoglobin <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="number" step="0.1" min="0" name="haemoglobin" class="form-control" value="{{ form_data['haemoglobin'] }}" required>
+                            <span class="input-group-text">g/dL</span>
+                        </div>
+                        <div class="mt-1">
+                            <span class="range-hint range-normal">Men: 13.5 to 17.5</span>
+                            <span class="range-hint range-normal ms-1">Women: 12.0 to 15.5</span>
+                            <span class="range-hint range-alert ms-1">Anaemia: below range</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Cholesterol <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <input type="number" step="0.1" min="0" name="cholesterol" class="form-control" value="{{ form_data['cholesterol'] }}" required>
+                            <span class="input-group-text">mg/dL</span>
+                        </div>
+                        <div class="mt-1">
+                            <span class="range-hint range-normal">Desirable: below 200</span>
+                            <span class="range-hint range-caution ms-1">Borderline: 200 to 239</span>
+                            <span class="range-hint range-alert ms-1">High: 240 and above</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Current AI Health Remarks</label>
+                        <div class="remarks-box">{{ patient['remarks'] or 'No remarks generated yet.' }}</div>
+                        <div class="form-text">Remarks will be regenerated automatically when you save changes.</div>
+                    </div>
+
+                    <div class="alert alert-warning py-2">
+                        <strong>New AI Assessment</strong> will replace current remarks based on updated values, age and gender.
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-warning btn-lg fw-semibold text-dark">
+                            Update and Regenerate AI Assessment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    var dobInput = document.getElementById('dob');
+    var ageInput = document.getElementById('age');
+    dobInput.max = new Date().toISOString().split('T')[0];
+    function calcAge() {
+        var dob = dobInput.value;
+        if (!dob) return;
+        var today = new Date(), birth = new Date(dob);
+        var age = today.getFullYear() - birth.getFullYear();
+        var m = today.getMonth() - birth.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+        ageInput.value = age > 0 ? age : '';
+    }
+    dobInput.addEventListener('change', calcAge);
+</script>
+{% endblock %}

@@ -1,0 +1,288 @@
+{% extends "base.html" %}
+{% block title %}{{ patient['full_name'] }} – MIRA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+
+        <div class="d-flex align-items-center mb-3 gap-2">
+            <a href="/dashboard" class="btn btn-outline-secondary btn-sm">Back to List</a>
+            <h4 class="mb-0 fw-bold">Patient Details</h4>
+        </div>
+
+        <!-- Header -->
+        <div class="card mb-3">
+            <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-2 p-4">
+                <div>
+                    <h4 class="mb-1 fw-bold">{{ patient['full_name'] }}</h4>
+                    <span class="text-muted small">{{ patient['email'] }}</span>
+                </div>
+                <span class="badge fs-6 px-3 py-2
+                    {% if overall.color == 'success' %}bg-success
+                    {% elif overall.color == 'warning' %}bg-warning text-dark
+                    {% else %}bg-danger{% endif %}">
+                    {{ overall.status }} — {{ overall.summary }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="card mb-3">
+            <div class="card-header bg-light fw-semibold">Personal Information</div>
+            <div class="card-body px-4 py-3">
+                <div class="detail-row">
+                    <span class="detail-label">Date of Birth</span>
+                    <span class="detail-value">{{ patient['dob'] }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Age</span>
+                    <span class="detail-value">{{ patient['age'] }} years</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Gender</span>
+                    <span class="detail-value">{{ patient['gender'] }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value">{{ patient['email'] }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Record ID</span>
+                    <span class="detail-value text-muted">#{{ patient['id'] }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blood Test Results with Progress Bars -->
+        <div class="card mb-3">
+            <div class="card-header bg-light fw-semibold">Blood Test Results</div>
+            <div class="card-body px-4 py-3">
+
+                <!-- Warning tags row -->
+                <div class="d-flex gap-2 flex-wrap mb-3">
+                    {% if g_cls.level == 'success' %}
+                        <span class="badge bg-success">Glucose — Normal</span>
+                    {% elif g_cls.level == 'warning' %}
+                        <span class="badge bg-warning text-dark">Glucose — {{ g_cls.label }}</span>
+                    {% else %}
+                        <span class="badge bg-danger">Glucose — {{ g_cls.label }}</span>
+                    {% endif %}
+
+                    {% if h_cls.level == 'success' %}
+                        <span class="badge bg-success">Haemoglobin — Normal</span>
+                    {% elif h_cls.level == 'warning' %}
+                        <span class="badge bg-warning text-dark">Haemoglobin — {{ h_cls.label }}</span>
+                    {% else %}
+                        <span class="badge bg-danger">Haemoglobin — {{ h_cls.label }}</span>
+                    {% endif %}
+
+                    {% if c_cls.level == 'success' %}
+                        <span class="badge bg-success">Cholesterol — Normal</span>
+                    {% elif c_cls.level == 'warning' %}
+                        <span class="badge bg-warning text-dark">Cholesterol — {{ c_cls.label }}</span>
+                    {% else %}
+                        <span class="badge bg-danger">Cholesterol — {{ c_cls.label }}</span>
+                    {% endif %}
+                </div>
+
+                <!-- Glucose -->
+                <div class="blood-result-block mb-3">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <span class="fw-semibold">Glucose</span>
+                        <span class="fw-bold fs-5">{{ patient['glucose'] }} <small class="text-muted fw-normal" style="font-size:.75rem;">mg/dL</small></span>
+                    </div>
+                    <div class="progress mb-1" style="height:8px;border-radius:4px;">
+                        <div class="progress-bar
+                            {% if g_cls.level == 'success' %}bg-success
+                            {% elif g_cls.level == 'warning' %}bg-warning
+                            {% else %}bg-danger{% endif %} blood-bar"
+                            data-width="{{ g_cls.bar }}" style="width:0%;transition:width 1.2s ease;">
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">0</small>
+                        <small class="text-muted">Normal: 70 to 100 mg/dL</small>
+                        <small class="text-muted">200+</small>
+                    </div>
+                    {% if g_cls.warning %}
+                    <div class="alert-inline
+                        {% if g_cls.level == 'danger' %}alert-inline-danger{% else %}alert-inline-warning{% endif %} mt-2">
+                        {{ g_cls.warning }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Haemoglobin -->
+                <div class="blood-result-block mb-3">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <span class="fw-semibold">Haemoglobin</span>
+                        <span class="fw-bold fs-5">{{ patient['haemoglobin'] }} <small class="text-muted fw-normal" style="font-size:.75rem;">g/dL</small></span>
+                    </div>
+                    <div class="progress mb-1" style="height:8px;border-radius:4px;">
+                        <div class="progress-bar
+                            {% if h_cls.level == 'success' %}bg-success
+                            {% elif h_cls.level == 'warning' %}bg-warning
+                            {% else %}bg-danger{% endif %} blood-bar"
+                            data-width="{{ h_cls.bar }}" style="width:0%;transition:width 1.2s ease;">
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">0</small>
+                        <small class="text-muted">Normal: {{ h_cls.range }} g/dL</small>
+                        <small class="text-muted">20</small>
+                    </div>
+                    {% if h_cls.warning %}
+                    <div class="alert-inline
+                        {% if h_cls.level == 'danger' %}alert-inline-danger{% else %}alert-inline-warning{% endif %} mt-2">
+                        {{ h_cls.warning }}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Cholesterol -->
+                <div class="blood-result-block">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                        <span class="fw-semibold">Cholesterol</span>
+                        <span class="fw-bold fs-5">{{ patient['cholesterol'] }} <small class="text-muted fw-normal" style="font-size:.75rem;">mg/dL</small></span>
+                    </div>
+                    <div class="progress mb-1" style="height:8px;border-radius:4px;">
+                        <div class="progress-bar
+                            {% if c_cls.level == 'success' %}bg-success
+                            {% elif c_cls.level == 'warning' %}bg-warning
+                            {% else %}bg-danger{% endif %} blood-bar"
+                            data-width="{{ c_cls.bar }}" style="width:0%;transition:width 1.2s ease;">
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">0</small>
+                        <small class="text-muted">Desirable: below 200 mg/dL</small>
+                        <small class="text-muted">400+</small>
+                    </div>
+                    {% if c_cls.warning %}
+                    <div class="alert-inline
+                        {% if c_cls.level == 'danger' %}alert-inline-danger{% else %}alert-inline-warning{% endif %} mt-2">
+                        {{ c_cls.warning }}
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+
+        <!-- AI Health Assessment — 3 labelled sentences -->
+        <div class="card mb-3">
+            <div class="card-header fw-semibold
+                {% if overall.color == 'success' %}text-success
+                {% elif overall.color == 'warning' %}text-warning
+                {% else %}text-danger{% endif %}"
+                style="background:#f8f9fa;">
+                AI Health Assessment —
+                {% if overall.color == 'success' %}All values normal
+                {% elif overall.color == 'warning' %}Values need attention
+                {% else %}Urgent — values in critical range{% endif %}
+            </div>
+            <div class="card-body p-4">
+
+                        <!-- Sentence 1 — Risk Analysis -->
+                <div class="ai-sentence-row ai-anim" style="animation-delay:0.1s;">
+                    <div class="ai-sentence-num
+                        {% if overall.color == 'success' %}ai-num-ok
+                        {% elif overall.color == 'warning' %}ai-num-warn
+                        {% else %}ai-num-danger{% endif %}">1</div>
+                    <div>
+                        <div class="ai-sentence-label">Risk Analysis</div>
+                        <div class="ai-sentence-text" id="sent-1">
+                            {{ patient['remarks'] | split_sentence(0) }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sentence 2 — Likely Causes -->
+                <div class="ai-sentence-row ai-anim" style="animation-delay:0.3s;">
+                    <div class="ai-sentence-num ai-num-warn">2</div>
+                    <div>
+                        <div class="ai-sentence-label">Likely Causes</div>
+                        <div class="ai-sentence-text" id="sent-2">
+                            {{ patient['remarks'] | split_sentence(1) }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sentence 3 — Food and Lifestyle -->
+                <div class="ai-sentence-row ai-anim" style="animation-delay:0.5s;">
+                    <div class="ai-sentence-num ai-num-food">3</div>
+                    <div>
+                        <div class="ai-sentence-label">Food and Lifestyle</div>
+                        <div class="ai-sentence-text" id="sent-3">
+                            {{ patient['remarks'] | split_sentence(2) }}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sentence 4 — Action Step -->
+                <div class="ai-sentence-row ai-anim" style="animation-delay:0.7s;">
+                    <div class="ai-sentence-num ai-num-action">4</div>
+                    <div>
+                        <div class="ai-sentence-label">Action Step</div>
+                        <div class="ai-sentence-text" id="sent-4">
+                            {{ patient['remarks'] | split_sentence(3) }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-text mt-3">
+                    Generated by AI based on blood test values, age and gender.
+                    This is not a substitute for professional medical advice.
+                </div>
+            </div>
+        </div>
+
+        <!-- Age-Based Health Guidance -->
+        <div class="card mb-4">
+            <div class="card-header fw-semibold
+                {% if age_advice.level == 'danger' %}text-danger
+                {% elif age_advice.level == 'warning' %}text-warning
+                {% else %}text-primary{% endif %}"
+                style="background:#f8f9fa;">
+                {{ age_advice.title }}
+            </div>
+            <div class="card-body p-4">
+                <div class="remarks-box
+                    {% if age_advice.level == 'danger' %}remarks-box-danger
+                    {% elif age_advice.level == 'warning' %}remarks-box-warning
+                    {% else %}remarks-box-info{% endif %}">
+                    {{ age_advice.text }}
+                </div>
+                <div class="form-text mt-2">
+                    Based on the patient's age of {{ patient['age'] }} years.
+                    Always follow your physician's specific advice.
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex gap-2 flex-wrap align-items-center">
+            <a href="/edit/{{ patient['id'] }}" class="btn btn-warning fw-semibold">Edit Patient</a>
+            <button onclick="window.print()" class="btn btn-outline-primary fw-semibold">Print / Save as PDF</button>
+            <form action="/delete/{{ patient['id'] }}" method="POST" style="display:inline;"
+                  onsubmit="return confirm('Permanently delete record for {{ patient['full_name'] }}?')">
+                <button type="submit" class="btn btn-outline-danger fw-semibold">Delete Record</button>
+            </form>
+            <a href="/dashboard" class="btn btn-outline-secondary ms-auto">Back to List</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Animate progress bars on load
+window.addEventListener('load', function () {
+    document.querySelectorAll('.blood-bar').forEach(function (bar) {
+        var w = bar.getAttribute('data-width');
+        setTimeout(function () { bar.style.width = w + '%'; }, 200);
+    });
+});
+</script>
+{% endblock %}
